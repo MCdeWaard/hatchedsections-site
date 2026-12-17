@@ -131,6 +131,8 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   .plate-cut{top:34%;left:-6px;right:-6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.essay p{font-family:var(--serif);font-size:19px;line-height:1.6;margin:0 0 16px}
+.essay blockquote{margin:0 0 16px;padding-left:18px;border-left:2px solid var(--ink);font-family:var(--serif);font-style:italic;font-size:19px}
 </style>
 </head><body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="8" fill="#1D1C1A"/></pattern><pattern id="hB" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="16" fill="#1D1C1A"/><rect width="16" height="1" fill="#1D1C1A"/></pattern><pattern id="hC" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#1D1C1A"/></pattern></defs></svg>
@@ -138,7 +140,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 <div class="wrap">
 <header class="top">
   <a class="brand" href="#home"><svg class="mark" viewBox="0 0 1000 1000" role="img" aria-label="Hatched Sections mark"><g stroke="var(--ink)" stroke-width="23"><line x1="216" y1="545" x2="784" y2="545"/><line x1="233" y1="606" x2="767" y2="606"/><line x1="266" y1="666" x2="734" y2="666"/><line x1="324" y1="727" x2="676" y2="727"/></g><circle cx="500" cy="500" r="303" fill="none" stroke="var(--ink)" stroke-width="30"/><g stroke="var(--cut)" stroke-width="39"><line x1="70" y1="500" x2="930" y2="500"/><line x1="70" y1="409" x2="70" y2="591"/><line x1="930" y1="409" x2="930" y2="591"/></g></svg><span>Hatched Sections</span></a>
-  <nav><a href="#home" data-v="home q1">Questions</a><a href="#about" data-v="about">About</a><a href="#corrections" data-v="corrections">Corrections</a></nav>
+  <nav><a href="#home" data-v="home q1 q1-text">Questions</a><a href="#about" data-v="about">About</a><a href="#corrections" data-v="corrections">Corrections</a></nav>
 </header>
 <div class="cutline" aria-hidden="true"><i></i></div>
 <main>
@@ -235,13 +237,20 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 <section class="band">
   <h2>What stays open</h2>
   <p class="slot">The film's closing questions, word for word, once the script is locked.</p>
-  <details><summary>Script as voiced</summary><p class="slot">Published here once the script is locked.</p></details>
+  <p><a class="btn ghost" href="#q1-text">Read the film as text</a></p>
 </section>
 
 <section class="band">
   <h2>Corrections to this question</h2>
   <p>None so far. Found an error? Write to info@hatchedsections.com with the time in the film. <a href="#corrections">How corrections work</a>.</p>
 </section>
+</div><div class="view" id="v-q1-text" data-title="Can a building lie? Text">
+<section class="ephead">
+  <p class="kicker">Question 01 &middot; the film as text</p>
+  <h1>Can a building lie?</h1>
+  <p class="lede">The narration as voiced, set for reading. Where the film applies a thinker to a building, the text says so as the film does. Sources are on the <a href="#q1">sources page</a>.</p>
+</section>
+<section class="band prose essay"><p class="slot">The full text of the film follows here when the film is published: the narration as voiced, with each source linked to the claims table.</p></section>
 </div><div class="view" id="v-about" data-title="About">
 <section class="ephead">
   <p class="kicker">About</p>
