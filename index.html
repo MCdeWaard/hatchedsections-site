@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hatched Sections</title>
+<meta name="claude:search" content="Working draft of the Hatched Sections website: a landing page with the question as hero, a sources page per question generated from the claims ledger, an about page and a corrections page. Paper ground, ink type and one carmine cutting line, like an architectural section drawing. Static site preview for a faceless architecture video essay channel.">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="description" content="One question about architecture per episode. More than one answer. Sources, credits and corrections for every film.">
+<meta property="og:title" content="Hatched Sections"><meta property="og:description" content="One question about architecture per episode. More than one answer.">
+<style>@font-face{font-family:'Source Serif 4';font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/source-serif-4-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Source Serif 4';font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/source-serif-4-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'IBM Plex Sans';font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}</style>
+<style>:root{color-scheme:light;--bg:#F1ECE1;--ink:#1D1C1A;--cut:#A63A2E;--meta:#59656D;--rule:#1D1C1A;--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;
+  background-image:radial-gradient(rgba(29,28,26,.035) 1px,transparent 1.2px);background-size:5px 5px}
+a{color:var(--ink);text-underline-offset:3px}
+a:hover{color:var(--meta)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 48px}
+.draftbar{background:var(--ink);color:var(--bg);font-size:14px;padding:8px clamp(16px,4vw,40px);text-align:center}
+.draftbar a{color:var(--bg)}
+.draftbar .tbd{border-bottom-color:var(--bg)}
+.tbd{border-bottom:1.5px dashed var(--meta);cursor:help}
+.draft-tag{display:inline-block;margin:14px 0 0;font-size:14px;color:var(--meta);border:1px dashed var(--meta);padding:2px 10px}
+
+/* header and the cut line (carmine is the cutting plane only) */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:22px 0 16px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:.02em}
+.mark{width:46px;height:46px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+nav a{padding:10px 0;text-decoration:none;font-size:16px;border-bottom:2px solid transparent}
+nav a.on{border-bottom-color:var(--ink)}
+.cutline{position:relative;height:20px}
+.cutline i{position:absolute;left:0;right:0;top:9px;height:2px;background:var(--cut)}
+.cutline::before,.cutline::after{content:"";position:absolute;top:0;width:2px;height:20px;background:var(--cut)}
+.cutline::before{left:0}.cutline::after{right:0}
+
+/* landing */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(40px,8vw,96px) 0 clamp(40px,6vw,80px)}
+.kicker{margin:0 0 18px;font-size:15px;color:var(--meta)}
+.hero h1,.ephead h1{font-size:clamp(44px,7.4vw,104px);font-weight:400;letter-spacing:-.015em;line-height:1.02}
+.lede{font-family:var(--serif);font-size:clamp(20px,2.2vw,25px);line-height:1.4;margin:26px 0 0;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.plate{position:relative;border:1.5px solid var(--ink);padding:clamp(18px,3vw,32px);background:rgba(255,255,255,.18)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px)}
+.tiles figure{margin:0}
+.tile{display:block;width:100%;height:auto;aspect-ratio:2/3}
+.tiles figcaption{font-family:var(--serif);font-size:clamp(17px,1.8vw,22px);font-weight:600;margin-top:10px}
+.plate-cut{position:absolute;left:-14px;right:-14px;top:38%}
+.plate .note{margin:18px 0 0;font-size:15px;color:var(--meta)}
+
+/* bands */
+.band{border-top:1px solid var(--rule);padding:34px 0 48px}
+.band>h2,.band.two h2{font-size:clamp(26px,3vw,36px);font-weight:400;margin-bottom:14px}
+.sub{margin:0 0 22px;color:var(--meta);max-width:62em}
+.qrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-decoration:none}
+.qrow:hover .qt{text-decoration:underline}
+.qn,.qm{color:var(--meta);font-size:15px}
+.qt{flex:1 1 300px;font-family:var(--serif);font-size:clamp(24px,3vw,32px);line-height:1.15}
+.qs{text-decoration:underline;font-weight:600}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:22px}
+.four h3{font-size:21px;margin-bottom:8px}
+.four p{margin:0}
+
+/* episode */
+.ephead{padding:clamp(36px,6vw,72px) 0 36px}
+.ephead h1{font-size:clamp(40px,6.4vw,88px)}
+.player{display:flex;align-items:center;gap:22px;margin:32px 0 0;padding:22px 24px;border:1.5px solid var(--ink);max-width:760px}
+.player svg{width:64px;height:64px;flex:none}
+.player p{margin:0}
+.frame{margin:26px 0 0;max-width:56em}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.pos .tile{aspect-ratio:2/1}
+.pos h3{font-size:28px;margin:14px 0 10px}
+.pos dl{margin:0}
+.pos dt{font-size:13px;font-weight:600;color:var(--meta);margin-top:12px}
+.pos dd{margin:2px 0 0;font-size:16px}
+.shared{margin-top:34px;padding-top:20px;border-top:1px dashed var(--meta);max-width:62em}
+.shared h3{font-size:22px;margin-bottom:6px}
+.shared p{margin:0}
+.apps{margin:0;padding-left:1.2em;max-width:62em}
+.apps li{margin:0 0 10px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--meta);padding:8px 10px;border-bottom:1.5px solid var(--ink)}
+td{padding:9px 10px;border-bottom:1px solid rgba(29,28,26,.22);vertical-align:top}
+td.tm{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+td.st{white-space:nowrap}
+td.empty{color:var(--meta);text-align:center;padding:22px}
+.claims td:nth-child(3){min-width:16em}
+.claims td:nth-child(4){min-width:14em;color:#3a3936}
+.legend{font-size:15px;margin:18px 0 0;max-width:62em}
+.band.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.band.two p{margin:0 0 10px}
+.slot{color:var(--meta);font-style:italic;margin:0 0 16px}
+details{border-top:1px solid rgba(29,28,26,.22);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+
+/* prose pages */
+.prose{max-width:46em}
+.prose h2{font-size:clamp(22px,2.4vw,28px)!important;margin:30px 0 8px!important}
+.prose h2:first-child{margin-top:0!important}
+.prose p{margin:0 0 12px}
+.rules{padding-left:1.4em;margin:0}
+.rules li{margin:0 0 8px}
+.prose table{margin:12px 0 8px}
+
+.foot{border-top:1px solid var(--rule);margin-top:24px;padding-top:20px;display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;font-size:15px;color:var(--meta)}
+.foot a{color:var(--meta)}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .three{grid-template-columns:1fr}
+  .band.two{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  table{font-size:14px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid rgba(29,28,26,.35)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start;min-width:0!important;white-space:normal}
+  .stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--meta);font-size:12px;font-weight:600;padding-top:2px}
+  .stack td:empty{display:none}
+  .stack td.empty{padding-inline-start:0}.stack td.empty::before{display:none}
+  .player{flex-direction:column;align-items:flex-start}
+  .plate-cut{top:34%;left:-6px;right:-6px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="8" fill="#1D1C1A"/></pattern><pattern id="hB" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="16" fill="#1D1C1A"/><rect width="16" height="1" fill="#1D1C1A"/></pattern><pattern id="hC" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#1D1C1A"/></pattern></defs></svg>
+
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="#home"><svg class="mark" viewBox="0 0 1000 1000" role="img" aria-label="Hatched Sections mark"><g stroke="var(--ink)" stroke-width="23"><line x1="216" y1="545" x2="784" y2="545"/><line x1="233" y1="606" x2="767" y2="606"/><line x1="266" y1="666" x2="734" y2="666"/><line x1="324" y1="727" x2="676" y2="727"/></g><circle cx="500" cy="500" r="303" fill="none" stroke="var(--ink)" stroke-width="30"/><g stroke="var(--cut)" stroke-width="39"><line x1="70" y1="500" x2="930" y2="500"/><line x1="70" y1="409" x2="70" y2="591"/><line x1="930" y1="409" x2="930" y2="591"/></g></svg><span>Hatched Sections</span></a>
+  <nav><a href="#home" data-v="home q1">Questions</a><a href="#about" data-v="about">About</a><a href="#corrections" data-v="corrections">Corrections</a></nav>
+</header>
+<div class="cutline" aria-hidden="true"><i></i></div>
+<main>
+<div class="view" id="v-home" data-title="Questions">
+<section class="hero">
+  <div class="htext">
+    <p class="kicker">Question 01 &middot; 13:47 &middot; film not yet published</p>
+    <h1>Can a building lie?</h1>
+    <p class="lede">One question about architecture per episode. More than one answer.</p>
+    <p class="btns"><a class="btn" href="#q1">Sources for this question</a> <a class="btn ghost" href="#about">How it works</a></p>
+  </div>
+  <div class="plate" aria-label="Three answers as three equal hatched tiles, crossed by one cutting line">
+    <div class="tiles"><figure><svg class="tile" aria-hidden="true"><rect width="100%" height="100%" fill="url(#hC)" stroke="#1D1C1A" stroke-width="3"/></svg><figcaption>Sign</figcaption></figure><figure><svg class="tile" aria-hidden="true"><rect width="100%" height="100%" fill="url(#hA)" stroke="#1D1C1A" stroke-width="3"/></svg><figcaption>Honesty</figcaption></figure><figure><svg class="tile" aria-hidden="true"><rect width="100%" height="100%" fill="url(#hB)" stroke="#1D1C1A" stroke-width="3"/></svg><figcaption>Dressing</figcaption></figure></div>
+    <div class="cutline plate-cut" aria-hidden="true"><i></i></div>
+    <p class="note">Three answers, in the order of the film. The order is not a ranking.</p>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Questions</h2>
+  <a class="qrow" href="#q1">
+    <span class="qn">Question 01</span>
+    <span class="qt">Can a building lie?</span>
+    <span class="qm">Sign &middot; Honesty &middot; Dressing</span>
+    <span class="qm">13:47</span>
+    <span class="qs">Sources</span>
+  </a>
+</section>
+
+<section class="band">
+  <h2>How a question works</h2>
+  
+  <div class="four">
+    <div><h3>Each answer in its own terms</h3><p>From primary texts, in the key words its holders use for themselves.</p></div>
+    <div><h3>One named objection each</h3><p>From a named critic and a named text, at full strength and at equal length.</p></div>
+    <div><h3>No verdict</h3><p>The film ends on what stays open. It does not tell you which answer to keep.</p></div>
+    <div><h3>Every claim with its page</h3><p>Each question has a page listing every voiced claim, its source, its page and how it was checked.</p></div>
+  </div>
+</section>
+</div><div class="view" id="v-q1" data-title="Can a building lie?">
+<section class="ephead">
+  <p class="kicker">Question 01 &middot; 13:47 &middot; hatchedsections.com/1</p>
+  <h1>Can a building lie?</h1>
+  <p class="lede">Sources, credits and corrections for this question. Every voiced claim is listed with its source, its page and how it was checked.</p>
+  <div class="player" role="note">
+    <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="none" stroke="currentColor" stroke-width="2"/><path d="M29 22 L52 36 L29 50 Z" fill="currentColor"/></svg>
+    <p>The film is not published yet. When it is, it plays here and loads from YouTube only when you click, so nothing is sent to YouTube before that.</p>
+  </div>
+  <p class="frame"><b>About the question.</b> The word "lie" sits closest to the honesty tradition, and the film says so at 2:04, before the first answer starts. Sign asks whether a building can carry a misleading symbol; Dressing asks whether a covering can be mistaken for what it covers.</p>
+</section>
+
+<section class="band">
+  <h2>The answers</h2>
+  <p class="sub">In the order of the film. The order is not a ranking. "Honesty" is that tradition's own word.</p>
+  <div class="three"><article class="pos"><svg class="tile" aria-hidden="true"><rect width="100%" height="100%" fill="url(#hC)" stroke="#1D1C1A" stroke-width="3"/></svg><h3>Sign</h3><dl><dt>Key text</dt><dd>Venturi, Scott Brown and Izenour, Learning from Las Vegas, rev. ed. (1977), pp. 13, 87</dd><dt>Building as evidence</dt><dd>Guild House, Philadelphia, 1960-63. Venturi and Rauch with Cope and Lippincott</dd><dt>Named objection</dt><dd>Roger Scruton, The Aesthetics of Architecture (1979), p. 167. Paraphrased on screen</dd><dt>Quote set on screen</dt><dd>&#x27;irrelevance today&#x27;, Learning from Las Vegas, rev. ed. (1977), p. 101</dd></dl></article><article class="pos"><svg class="tile" aria-hidden="true"><rect width="100%" height="100%" fill="url(#hA)" stroke="#1D1C1A" stroke-width="3"/></svg><h3>Honesty</h3><dl><dt>Key text</dt><dd>Pugin, True Principles (1841), p. 4; Ruskin, The Seven Lamps of Architecture (1849), ch. II</dd><dt>Building as evidence</dt><dd>St Paul&#x27;s Cathedral, London, 1675-1710. Christopher Wren</dd><dt>Named objection</dt><dd>Noël Carroll, &#x27;Architecture and Ethics&#x27;, Architecture Philosophy 1:2 (2015), pp. 142, 155</dd><dt>Quote set on screen</dt><dd>&#x27;a mode of structure or support, other than the true one&#x27;, Ruskin (1849), ch. II, sec. VI</dd></dl></article><article class="pos"><svg class="tile" aria-hidden="true"><rect width="100%" height="100%" fill="url(#hB)" stroke="#1D1C1A" stroke-width="3"/></svg><h3>Dressing</h3><dl><dt>Key text</dt><dd>Semper, Die vier Elemente der Baukunst (1851), p. 58; Loos, Das Prinzip der Bekleidung (1898)</dd><dt>Building as evidence</dt><dd>Postsparkasse, Vienna, 1904-06. Otto Wagner</dd><dt>Named objection</dt><dd>Otto Wagner, Moderne Architektur, 1st ed. (1896), p. 58</dd><dt>Quote set on screen</dt><dd>Loos&#x27;s law of cladding (1898), in our translation</dd></dl></article></div>
+  <div class="shared">
+    <h3>The shared building</h3>
+    <p>Seagram Building, New York, 1956-58. Mies van der Rohe with Philip Johnson; Kahn and Jacobs. All three answers are brought back to its bronze ribs from 9:23. The film also shows the Big Duck, Long Island, 1931, as Learning from Las Vegas uses it.</p>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Where the film applies a thinker to a building</h2>
+  <p class="sub">Some writers never wrote about the building the film shows beside them. Those readings are ours, and the film says so in the voice and on screen.</p>
+  <ul class="apps"><li><b>Sign on Guild House.</b> Their own building and their own book (pp. 90-93). Not an application.</li><li><b>Honesty on St Paul&#x27;s.</b> Pugin wrote about the screen walls himself (p. 4). Reading Ruskin&#x27;s deceits onto St Paul&#x27;s is ours, and the film says so.</li><li><b>Dressing on the Postsparkasse.</b> Semper died in 1879 and Loos did not write about this building. Reading it as dressing is ours, and the film says so.</li><li><b>All three on the Seagram rib.</b> Sign&#x27;s authors wrote about Mies&#x27;s frames in general (p. 137) and Carroll names the building (p. 142). The Honesty and Dressing readings of the rib are ours, and each is given two ways, as the texts allow.</li><li><b>Scruton on Guild House.</b> Scruton&#x27;s objection is general. The last step, that there is then nothing for a lie to be made of, is ours, and the film says &#x27;we add&#x27;.</li></ul>
+</section>
+
+<section class="band">
+  <h2>Claims and sources</h2>
+  <p class="sub">48 claims, in film order. 13 read on the page, 27 with the source opened, 8 from a secondary source. Times are from working cut v0.14; once the film is published, each time links to that second.</p>
+  <div class="tablewrap"><table class="claims stack">
+    <thead><tr><th>Time</th><th>Part</th><th>Claim</th><th>Source</th><th>Page</th><th>Checked</th></tr></thead>
+    <tbody><tr><td class="tm">0:00</td><td>Opening</td><td>Bronze ribs run up the face of the tower</td><td>New York City Landmarks Preservation Commission, Seagram Building designation report LP-1664 (1989)</td><td>p. 7</td><td class="st">Read on the page</td></tr><tr><td class="tm">0:04</td><td>Opening</td><td>The ribs hold nothing up</td><td>Docomomo US, Seagram Building fiche; CDA curtain-wall plate</td><td></td><td class="st">Source opened</td></tr><tr><td class="tm">0:14</td><td>Opening</td><td>Seagram Building, New York, 1956-58. Mies van der Rohe with Philip Johnson; Kahn and Jacobs</td><td>New York City Landmarks Preservation Commission, Seagram Building designation report LP-1664 (1989)</td><td>p. 1</td><td class="st">Source opened</td></tr><tr><td class="tm">0:17</td><td>Opening</td><td>The ribs are shaped like steel beams (bronze I-sections)</td><td>Docomomo US, Seagram Building fiche</td><td></td><td class="st">Source opened</td></tr><tr><td class="tm">0:27</td><td>Opening</td><td>Steel columns carry the tower and are encased in concrete</td><td>Phyllis Lambert, Building Seagram (Yale University Press, 2013); New York City Landmarks Preservation Commission, Seagram Building designation report LP-1664 (1989)</td><td>p. 83; p. 6</td><td class="st">Source opened</td></tr><tr><td class="tm">0:31</td><td>Opening</td><td>The concrete around the steel is there against fire</td><td>Phyllis Lambert, Building Seagram (Yale University Press, 2013); New York City Landmarks Preservation Commission, Seagram Building designation report LP-1664 (1989)</td><td>p. 83; p. 6</td><td class="st">Source opened</td></tr><tr><td class="tm">0:41</td><td>Opening</td><td>The 1989 landmark report: the ribs are there &#x27;to represent structural intent and provide shadow&#x27;</td><td>New York City Landmarks Preservation Commission, Seagram Building designation report LP-1664 (1989)</td><td>p. 7</td><td class="st">Source opened</td></tr><tr><td class="tm">1:06</td><td>The question</td><td>Lying and deceiving defined: a lie states what the speaker believes false, meant to be believed; deceiving succeeds only if a false belief results</td><td>James Edwin Mahon, &#x27;The Definition of Lying and Deception&#x27;, Stanford Encyclopedia of Philosophy</td><td></td><td class="st">Source opened</td></tr><tr><td class="tm">1:23</td><td>The question</td><td>A lie can fail and still be a lie</td><td>James Edwin Mahon, &#x27;The Definition of Lying and Deception&#x27;, Stanford Encyclopedia of Philosophy</td><td></td><td class="st">Source opened</td></tr><tr><td class="tm">1:58</td><td>The question</td><td>Honesty: a building can deceive; covering is a fault unless it is clearly understood</td><td>John Ruskin, The Seven Lamps of Architecture (1849), ch. II, Project Gutenberg text</td><td></td><td class="st">Source opened</td></tr><tr><td class="tm">2:04</td><td>The question</td><td>Dressing: the covering is where architecture began</td><td>Gottfried Semper, The Four Elements of Architecture (1851), via secondary literature</td><td></td><td class="st">Secondary source</td></tr><tr><td class="tm">2:30</td><td>Sign</td><td>Big Duck: built in 1931 on Long Island by a duck farmer, as a shop</td><td>Wikipedia, &#x27;Big Duck&#x27;</td><td></td><td class="st">Secondary source</td></tr><tr><td class="tm">2:30</td><td>Sign</td><td>About forty years later Venturi, Scott Brown and Izenour made it a category</td><td>Venturi, Scott Brown and Izenour, Learning from Las Vegas (MIT Press, 1972)</td><td></td><td class="st">Secondary source</td></tr><tr><td class="tm">2:42</td><td>Sign</td><td>The duck: &#x27;sculptural symbol and architectural shelter&#x27;</td><td>Venturi, Scott Brown and Izenour, Learning from Las Vegas, rev. ed. (MIT Press, 1977)</td><td>p. 13</td><td class="st">Read on the page</td></tr><tr><td class="tm">2:46</td><td>Sign</td><td>The decorated shed: ordinary shelter with symbols applied</td><td>Venturi, Scott Brown and Izenour, Learning from Las Vegas, rev. ed. (MIT Press, 1977)</td><td>p. 87</td><td class="st">Read on the page</td></tr><tr><td class="tm">2:58</td><td>Sign</td><td>Guild House, Philadelphia: flats for older people, from the 1960s</td><td>Venturi, Scott Brown and Izenour, Learning from Las Vegas, rev. ed. (MIT Press, 1977)</td><td>pp. 90, 95</td><td class="st">Read on the page</td></tr><tr><td class="tm">2:58</td><td>Sign</td><td>Guild House: Venturi and Rauch with Cope and Lippincott</td><td>Wikipedia, &#x27;Guild House&#x27;</td><td></td><td class="st">Secondary source</td></tr><tr><td class="tm">3:05</td><td>Sign</td><td>An oversize television antenna that served no practical purpose</td><td>Venturi, Scott Brown and Izenour, Learning from Las Vegas, rev. ed. (MIT Press, 1977)</td><td>p. 92</td><td class="st">Read on the page</td></tr><tr><td class="tm">3:05</td><td>Sign</td><td>The antenna is no longer on the roof</td><td>Wikipedia, &#x27;Guild House&#x27;</td><td></td><td class="st">Secondary source</td></tr><tr><td class="tm">3:16</td><td>Sign</td><td>Its symbolism is &#x27;explicit, almost heraldic&#x27;</td><td>Venturi, Scott Brown and Izenour, Learning from Las Vegas, rev. ed. (MIT Press, 1977)</td><td>p. 93</td><td class="st">Read on the page</td></tr><tr><td class="tm">3:16</td><td>Sign</td><td>&#x27;Ugly and ordinary&#x27;: a phrase taken over from their critics</td><td>Venturi, Scott Brown and Izenour, Learning from Las Vegas, rev. ed. (MIT Press, 1977)</td><td>pp. 128-129</td><td class="st">Read on the page</td></tr><tr><td class="tm">3:44</td><td>Sign</td><td>Charge against modern architecture: &#x27;refusal to acknowledge symbolism&#x27;</td><td>Venturi, Scott Brown and Izenour, Learning from Las Vegas, rev. ed. (MIT Press, 1977)</td><td>p. 137</td><td class="st">Read on the page</td></tr><tr><td class="tm">3:45</td><td>Sign</td><td>Of Crawford Manor: the charge is not &#x27;dishonesty&#x27; but &#x27;irrelevance today&#x27;</td><td>Venturi, Scott Brown and Izenour, Learning from Las Vegas, rev. ed. (MIT Press, 1977)</td><td>p. 101</td><td class="st">Read on the page</td></tr><tr><td class="tm">4:17</td><td>Sign</td><td>Objection to Sign: architecture is not a language; a building makes no assertion</td><td>Roger Scruton, The Aesthetics of Architecture (Princeton University Press, 1979)</td><td>pp. 167, 179</td><td class="st">Source opened</td></tr><tr><td class="tm">4:27</td><td>Sign</td><td>The language idea is &#x27;widely discredited&#x27;</td><td>Saul Fisher, &#x27;Philosophy of Architecture&#x27;, Stanford Encyclopedia of Philosophy</td><td>pp. 167, 179</td><td class="st">Source opened</td></tr><tr><td class="tm">4:53</td><td>Honesty</td><td>St Paul&#x27;s Cathedral, London, Christopher Wren</td><td>Encyclopaedia Britannica, &#x27;St Paul&#x27;s Cathedral&#x27;</td><td></td><td class="st">Secondary source</td></tr><tr><td class="tm">4:54</td><td>Honesty</td><td>The upper storey of the side walls is a screen that hides flying buttresses</td><td>Royal Commission on Historical Monuments (England), London vol. 4 (1929); Wren drawings published by St Paul&#x27;s Cathedral</td><td></td><td class="st">Source opened</td></tr><tr><td class="tm">5:08</td><td>Honesty</td><td>Pugin: the buttresses are &#x27;concealed by an enormous screen&#x27;; &#x27;Miserable expedient!&#x27;</td><td>A. W. N. Pugin, The True Principles of Pointed or Christian Architecture (1841; 1853 reprint)</td><td>p. 4</td><td class="st">Source opened</td></tr><tr><td class="tm">5:11</td><td>Honesty</td><td>Christian architecture &#x27;is utterly opposed to all deception&#x27;</td><td>A. W. N. Pugin, The True Principles of Pointed or Christian Architecture (1841; 1853 reprint)</td><td>p. 27</td><td class="st">Source opened</td></tr><tr><td class="tm">5:23</td><td>Honesty</td><td>Wren&#x27;s defenders: the screen adds dignity, and its weight counters the thrust of the vaults</td><td>Banister Fletcher and Banister F. Fletcher, A History of Architecture on the Comparative Method, 4th ed. (London: Batsford, 1901)</td><td>p. 411</td><td class="st">Read on the page</td></tr><tr><td class="tm">5:37</td><td>Honesty</td><td>Ruskin&#x27;s three architectural deceits; the first, &#x27;a mode of structure or support, other than the true one&#x27;</td><td>John Ruskin, The Seven Lamps of Architecture (1849), ch. II, Project Gutenberg text</td><td>sec. VI</td><td class="st">Source opened</td></tr><tr><td class="tm">5:45</td><td>Honesty</td><td>The third deceit: machine-made ornament passed off as handwork</td><td>John Ruskin, The Seven Lamps of Architecture (1849), ch. II, Project Gutenberg text</td><td>sec. VI</td><td class="st">Source opened</td></tr><tr><td class="tm">6:00</td><td>Honesty</td><td>&#x27;The architect is not bound to exhibit structure&#x27;</td><td>John Ruskin, The Seven Lamps of Architecture (1849), ch. II, Project Gutenberg text</td><td>sec. VII</td><td class="st">Source opened</td></tr><tr><td class="tm">6:06</td><td>Honesty</td><td>Facing is no fault if it is clearly understood not to be a solid wall</td><td>John Ruskin, The Seven Lamps of Architecture (1849), ch. II, Project Gutenberg text</td><td>sec. XVIII</td><td class="st">Source opened</td></tr><tr><td class="tm">6:48</td><td>Honesty</td><td>Objection to Honesty: it is hard to identify who is harmed; architecture can still be judged ethically</td><td>Noël Carroll, &#x27;Architecture and Ethics: Autonomy, Architecture, Art&#x27;, Architecture Philosophy 1:2 (2015), pp. 139-156</td><td>pp. 142, 155</td><td class="st">Source opened</td></tr><tr><td class="tm">7:03</td><td>Honesty</td><td>Loos, Vienna 1898: covering is the oldest architectural detail; he credits Semper</td><td>Adolf Loos, &#x27;Das Prinzip der Bekleidung&#x27; (1898), Wikisource text; translation ours</td><td></td><td class="st">Source opened</td></tr><tr><td class="tm">7:24</td><td>Dressing</td><td>Postsparkasse, Vienna, 1904-06. Otto Wagner</td><td>Gallego-Blazquez and Camino-Olea, Informes de la Construccion 75 (2023)</td><td></td><td class="st">Source opened</td></tr><tr><td class="tm">7:24</td><td>Dressing</td><td>Brick wall at least 45 cm, a lime mortar bed, marble slabs two to three centimetres thick</td><td>Gallego-Blazquez and Camino-Olea, Informes de la Construccion 75 (2023)</td><td>p. 6</td><td class="st">Source opened</td></tr><tr><td class="tm">7:44</td><td>Dressing</td><td>On each slab one head is an anchor; the others are decorative</td><td>Gallego-Blazquez and Camino-Olea, Informes de la Construccion 75 (2023)</td><td>pp. 6, 8</td><td class="st">Source opened</td></tr><tr><td class="tm">7:44</td><td>Dressing</td><td>Whether the anchors are needed is disputed; both readings are shown</td><td>Haiko, in Mallgrave (ed.), Otto Wagner (Getty, 1988); Gallego-Blazquez and Camino-Olea, Informes de la Construccion 75 (2023)</td><td>p. 36; pp. 5, 9</td><td class="st">Secondary source</td></tr><tr><td class="tm">8:08</td><td>Dressing</td><td>Semper&#x27;s four elements: hearth, roof, enclosure, mound; enclosure began as woven mats and carpets</td><td>Gottfried Semper, The Four Elements of Architecture and Other Writings, trans. Mallgrave and Herrmann (Cambridge University Press, 1989)</td><td>pp. 103-104</td><td class="st">Secondary source</td></tr><tr><td class="tm">8:17</td><td>Dressing</td><td>Semper: the hanging carpets &#x27;remained the true walls&#x27;; solid walls served security, load and permanence</td><td>Gottfried Semper, Die vier Elemente der Baukunst (Braunschweig: Vieweg, 1851)</td><td>p. 58</td><td class="st">Read on the page</td></tr><tr><td class="tm">8:41</td><td>Dressing</td><td>Loos&#x27;s law of cladding: the cladding must not be confused with what it clads</td><td>Adolf Loos, &#x27;Das Prinzip der Bekleidung&#x27; (1898), Wikisource text; translation ours</td><td></td><td class="st">Source opened</td></tr><tr><td class="tm">9:19</td><td>Dressing</td><td>Objection to Dressing: Wagner on Semper; &#x27;a symbolism of construction&#x27;</td><td>Otto Wagner, Moderne Architektur, 1st ed. (Vienna: Anton Schroll, 1896)</td><td>p. 58</td><td class="st">Read on the page</td></tr><tr><td class="tm">9:32</td><td>Shared building</td><td>A steel frame in concrete; the bronze ribs outside the glass carry no load</td><td>New York City Landmarks Preservation Commission, designation report LP-1664 (1989); Docomomo US fiche</td><td>p. 6</td><td class="st">Source opened</td></tr><tr><td class="tm">9:47</td><td>Shared building</td><td>Carroll asks about the Seagram Building by name</td><td>Noël Carroll, &#x27;Architecture and Ethics: Autonomy, Architecture, Art&#x27;, Architecture Philosophy 1:2 (2015), pp. 139-156</td><td>p. 142</td><td class="st">Source opened</td></tr><tr><td class="tm">10:12</td><td>Shared building</td><td>Sign&#x27;s authors on Mies: frames &#x27;symbolically exposed but substantively encased&#x27;</td><td>Venturi, Scott Brown and Izenour, Learning from Las Vegas, rev. ed. (MIT Press, 1977)</td><td>p. 137</td><td class="st">Read on the page</td></tr><tr><td class="tm">10:52</td><td>Shared building</td><td>The landmark report describes the ribs</td><td>New York City Landmarks Preservation Commission, Seagram Building designation report LP-1664 (1989)</td><td>p. 7</td><td class="st">Source opened</td></tr></tbody>
+  </table></div>
+  <p class="legend"><b>Read on the page:</b> the printed page or its image was read. <b>Source opened:</b> the source was opened and the wording checked. <b>Secondary source:</b> used for dates and basic facts only, never for quotes. Claims that could not be checked are not voiced as fact and are not listed.</p>
+</section>
+
+<section class="band two">
+  <div>
+    <h2>Buildings</h2>
+    <p class="sub">Status checked on the day the script is locked. Drawn models marked "schematic" use assumed proportions.</p>
+    <table class="blds stack"><thead><tr><th>Building</th><th>Where, when</th><th>Status</th></tr></thead><tbody><tr><td><b>Seagram Building</b></td><td>New York, 1956-58</td><td>Standing. New York City landmark since 1989.</td></tr><tr><td><b>Guild House</b></td><td>Philadelphia, 1960-63</td><td>Standing. The antenna is no longer on the roof.</td></tr><tr><td><b>Big Duck</b></td><td>Long Island, 1931</td><td>Standing, at Flanders since 2007. On the National Register since 1997.</td></tr><tr><td><b>St Paul&#x27;s Cathedral</b></td><td>London, 1675-1710</td><td>Standing, in use.</td></tr><tr><td><b>Postsparkasse</b></td><td>Vienna, 1904-06</td><td>Standing, in use.</td></tr></tbody></table>
+  </div>
+  <div>
+    <h2>Picture, sound and type</h2>
+    <p><b>Models and drawings:</b> made for Hatched Sections, after the architects named above. No archive photographs, stock footage or generated images. No drawing by the original authors is copied.</p>
+    <p><b>Voice:</b> a clone of the maker's own voice.</p>
+    <p><b>Music:</b> credit when the final score is in.</p>
+    <p><b>Type:</b> Source Serif 4 and IBM Plex Sans, SIL Open Font License.</p>
+    <p><b>Translations:</b> Loos is our translation. Semper and Wagner as credited in the table.</p>
+  </div>
+</section>
+
+<section class="band">
+  <h2>What stays open</h2>
+  <p class="slot">The film's closing questions, word for word, once the script is locked.</p>
+  <details><summary>Script as voiced</summary><p class="slot">Published here once the script is locked.</p></details>
+</section>
+
+<section class="band">
+  <h2>Corrections to this question</h2>
+  <p>None so far. Found an error? Write to info@hatchedsections.com with the time in the film. <a href="#corrections">How corrections work</a>.</p>
+</section>
+</div><div class="view" id="v-about" data-title="About">
+<section class="ephead">
+  <p class="kicker">About</p>
+  <h1>One question, more than one answer</h1>
+  
+</section>
+<section class="band prose">
+  <h2>What this is</h2>
+  <p>Hatched Sections makes long films about architecture and its ideas. Each film asks one question and gives the strongest answers from more than one side, in their own words, each with a building as evidence and one named objection. The film does not say which answer is right. It ends on what stays open.</p>
+  <h2>The rules each film is held to</h2>
+  <ol class="rules">
+    <li><b>Own terms.</b> Each answer is stated so its holders would accept it, from primary texts.</li>
+    <li><b>Applications are ours.</b> When a thinker is applied to a building they never wrote about, the film says so, and shows both readings where the text allows two.</li>
+    <li><b>Named objection.</b> Each answer gets one objection, from a named critic and a named text, at full strength.</li>
+    <li><b>No verdict.</b> No sentence tells you what to conclude.</li>
+    <li><b>Measured balance.</b> Words, seconds, quotes, motion, colour and music per answer stay within ten percent of each other.</li>
+    <li><b>No house view.</b> The channel's own leanings never frame a film without saying so.</li>
+  </ol>
+  <h2>How it is checked</h2>
+  <p>Every voiced claim goes into a claims ledger with its source, page and how it was checked: read on the page, source opened, or secondary source. Secondary sources are used for dates and basic facts only, never for quotes. Quotes are short, attributed in the voice, and never joined from two places. Building status is checked again on the day the script is locked.</p>
+  <h2>How it is made</h2>
+  <p>The buildings are modelled for each film from sourced dimensions and drawn as ink plates. Where proportions are assumed, the film says "schematic". The narration is a clone of the maker's own voice. Research, source checks and working cuts are prepared with AI tools; every claim is checked against the source listed, and the maker decides and signs off.</p>
+  <h2>Limits</h2>
+  <p>Choosing a question is already a choice, and we say so when it matters. Some subjects are not given two sides: they are described, not admired. No party politics, and no advice on money, health or law.</p>
+  <h2>The mark</h2>
+  <p>The mark is a section line: the line where a drawing cuts through a building. Showing how a building is made sits closest to one tradition in our first question, honesty. We say so here so the mark is not read as a side.</p>
+  <h2>Who</h2>
+  <p>Made by one person trained in architecture (MSc Architecture, TU Delft). Not a registered architect. The maker does not appear in the films.</p>
+  <h2>Contact</h2>
+  <p><a href="mailto:info@hatchedsections.com">info@hatchedsections.com</a> (info@hatchedsections.com). No cookies, no tracking, no analytics on this site.</p>
+</section>
+</div><div class="view" id="v-corrections" data-title="Corrections">
+<section class="ephead">
+  <p class="kicker">Corrections</p>
+  <h1>Corrections</h1>
+  
+</section>
+<section class="band prose">
+  <p>We correct any wrong fact, date or page; any quote that is misquoted, joined from two places or wrongly attributed; and any place where an answer is stated in terms its holders would not accept. Write to info@hatchedsections.com with the question and the time in the film.</p>
+  <p>A correction is listed here and on the question's own page, with the date, what was wrong and what is right. On YouTube it goes into the description and a pinned comment. Films are not re-cut quietly.</p>
+  <table class="claims stack"><thead><tr><th>Date</th><th>Question</th><th>Time</th><th>What was wrong</th><th>What is right</th></tr></thead>
+  <tbody><tr><td colspan="5" class="empty">No corrections yet.</td></tr></tbody></table>
+</section>
+</div>
+</main>
+<footer class="foot">
+  <span>info@hatchedsections.com</span>
+  <span><a href="#corrections">Found an error?</a></span>
+  <span>No cookies, no tracking.</span>
+</footer>
+</div>
+<script>
+{
+  const views = [...document.querySelectorAll('.view')];
+  const show = () => {
+    const h = location.hash.slice(1);
+    const id = views.some(v => v.id === 'v-' + h) ? h : 'home';
+    views.forEach(v => v.hidden = v.id !== 'v-' + id);
+    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v.split(' ').includes(id)));
+    if (h) window.scrollTo(0, 0);
+  };
+  addEventListener('hashchange', show); show();
+}
+</script>
+<script>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script>
+</body></html>
