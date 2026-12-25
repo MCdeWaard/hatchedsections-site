@@ -92,6 +92,9 @@ nav a.on{border-bottom-color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th{text-align:left;font-size:13px;font-weight:600;color:var(--meta);padding:8px 10px;border-bottom:1.5px solid var(--ink)}
 td{padding:9px 10px;border-bottom:1px solid rgba(29,28,26,.22);vertical-align:top}
+/* 25 Dec 2026 polish: tables flush with the page edge on wide screens; opening quote marks hang (0.24em = width of the mark in IBM Plex Sans) */
+@media(min-width:861px){th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}td.hq{text-indent:-.24em}}
+dd.hq{text-indent:-.24em}
 td.tm{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 td.st{white-space:nowrap}
 td.empty{color:var(--meta);text-align:center;padding:22px}
@@ -147,6 +150,9 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .qs3{list-style:none;margin:18px 0 0;padding:0;font-size:15px;line-height:1.45}
 .qs3 li{margin:0 0 6px}
 .qs3 b{font-family:var(--serif)}
+/* 25 Dec 2026 polish: fewer right edges. Film box on the text measure, rules full width */
+.player{max-width:34em}
+.shared,.prose{max-width:none}
 </style>
 </head><body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="8" fill="#1D1C1A"/></pattern><pattern id="hB" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="16" fill="#1D1C1A"/><rect width="16" height="1" fill="#1D1C1A"/></pattern><pattern id="hC" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#1D1C1A"/></pattern></defs></svg>
