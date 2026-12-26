@@ -159,6 +159,24 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .skip:focus{left:8px;top:8px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .what{margin:14px 0 0;max-width:34em}
+/* 26 Dec 2026 sources page rebuild: contents line, claims grouped by part of the film, linked sources */
+.toc{margin:18px 0 26px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-size:16px}
+.toc span{color:var(--meta)}
+.toc a{color:var(--ink);padding:3px 0;display:inline-block}
+.grp{padding-top:0}
+.grp summary{font-family:var(--head);font-size:22px;gap:12px;min-height:52px}
+.grp summary .n{font-family:var(--sans);font-size:15px;font-weight:400;color:var(--meta)}
+.grp[open]{padding-bottom:18px}
+.groups{border-bottom:1px solid rgba(29,28,26,.22)}
+.grp .claims td:nth-child(3){min-width:0}
+.claims td .opened{display:block;color:var(--meta);font-size:14px;margin-top:2px}
+.claims td a{color:inherit}
+@media(min-width:861px){.grp table{table-layout:fixed;width:100%}.grp th:nth-child(1){width:4.5em}.grp th:nth-child(2){width:38%}.grp th:nth-child(4){width:9.5em}.grp th:nth-child(5){width:9.5em}.grp .claims td:nth-child(2){min-width:0}}
+[id]{scroll-margin-top:16px}
+@media print{.grp>*:not(summary){display:block!important}}
+.grp summary{list-style:none}.grp summary::-webkit-details-marker{display:none}
+.grp summary::after{content:"+";margin-left:auto;font-family:var(--sans);font-weight:400;font-size:22px;color:var(--meta)}
+.grp[open] summary::after{content:"\2212"}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to the content</a>
