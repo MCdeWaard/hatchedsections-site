@@ -52,7 +52,9 @@ nav a.on{border-bottom-color:var(--ink)}
 .tiles figure{margin:0}
 .tile{display:block;width:100%;height:auto;aspect-ratio:2/3}
 .tiles figcaption{font-family:var(--head);font-size:clamp(17px,1.8vw,22px);font-weight:600;margin-top:10px}
-.plate-cut{position:absolute;left:-14px;right:-14px;top:38%}
+/* 26 Dec 2026: the cut sits inside .tiles and crosses the tiles at 72% of their height at every width (was 38% of the whole plate, which fell on the tile edge on phones) */
+.tiles{position:relative;--pp:clamp(18px,3vw,32px);--over:14px}
+.plate-cut{position:absolute;left:calc(-1*var(--pp) - var(--over));right:calc(-1*var(--pp) - var(--over));top:calc((100% - 10px - 1.55*clamp(17px,1.8vw,22px))*.72 - 10px)}
 .plate .note{margin:18px 0 0;font-size:15px;color:var(--meta)}
 
 /* bands */
@@ -128,7 +130,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   body{font-size:16px}
   table{font-size:14px}
   .player{flex-direction:column;align-items:flex-start}
-  .plate-cut{top:34%;left:-6px;right:-6px}
+  .tiles{--over:6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .essay p{font-size:19px;line-height:1.6;margin:0 0 16px}
